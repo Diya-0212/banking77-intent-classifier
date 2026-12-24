@@ -1,7 +1,14 @@
-# Dataset
+# Data
 
-Banking77 dataset from PolyAI.
+Banking77 (PolyAI, CC BY 4.0): https://github.com/PolyAI-LDN/task-specific-datasets
 
-The original training and testing CSV files will be downloaded during Stage 1.
+Download and verify from the project folder:
 
-Dataset files are excluded from Git.
+    python -m src.data_loader
+
+| File | Rows | Columns |
+|---|---|---|
+| train.csv | 10,003 | text, category |
+| test.csv | 3,080 | text, category |
+
+CSV files are not committed to Git.
