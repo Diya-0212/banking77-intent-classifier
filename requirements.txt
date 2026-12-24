@@ -1,0 +1,7 @@
+tensorflow==2.22.0
+scikit-learn
+pandas
+numpy
+matplotlib
+joblib
+streamlit

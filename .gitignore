@@ -1,0 +1,37 @@
+
+# Python environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# VS Code local settings
+.vscode/
+
+# Downloaded datasets
+data/*
+!data/README.md
+
+# Generated model artifacts
+models/*
+!models/README.md
+
+# Generated evaluation reports
+reports/*
+!reports/README.md
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+PROJECT_CONTEXT.md
+PROJECT_STATUS.md
