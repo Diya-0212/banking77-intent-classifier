@@ -127,3 +127,27 @@ def evaluate_model(model_name, predict_function, test, label_list,
         matrix, label_list, config.REPORTS_DIR / f"{model_name}_confusion.png"
     )
     return result
+
+
+def compare_models():
+    """Build a comparison table and chart from results.json."""
+    results = json.loads(RESULTS_FILE.read_text(encoding="utf-8"))
+    table = pd.DataFrame(results).transpose()
+    table = table.sort_values("validation_macro_f1", ascending=False)
+    table.to_csv(config.REPORTS_DIR / "model_comparison.csv", index_label="model")
+
+    table[["accuracy", "macro_f1", "weighted_f1"]].plot(kind="bar", figsize=(9, 5))
+    plt.ylim(0, 1)
+    plt.xticks(rotation=0)
+    plt.title("Test set scores")
+    plt.legend(loc="lower right")
+    plt.tight_layout()
+    plt.savefig(config.REPORTS_DIR / "model_comparison.png", dpi=130)
+    plt.close()
+
+    print(table[["validation_macro_f1", "accuracy", "macro_f1",
+                 "training_seconds", "latency_median_ms"]].round(4).to_string())
+
+
+if __name__ == "__main__":
+    compare_models()
