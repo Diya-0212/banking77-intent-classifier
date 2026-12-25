@@ -23,6 +23,6 @@ An end-to-end NLP and Machine Learning project that classifies banking customer 
 
 Currently under development.
 
-## Deployment
+## Docker
 
-The application will initially be deployed locally using Docker and Minikube.
+The application is containerized using Docker.
